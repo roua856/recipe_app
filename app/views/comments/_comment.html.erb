@@ -1,0 +1,5 @@
+<p><%= comment.user.email %>: <%= comment.content %></p>
+<% if user_signed_in? && (current_user == comment.user || current_user.admin?) %>
+  <%= link_to 'Edit', edit_recipe_comment_path(comment.recipe, comment) %> |
+  <%= link_to 'Delete', recipe_comment_path(comment.recipe, comment), method: :delete, data: { confirm: 'Are you sure?' } %>
+<% end %>

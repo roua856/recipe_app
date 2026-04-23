@@ -1,0 +1,29 @@
+<h2 class="favorites-header">MY Favorite Recipes</h2>
+
+<% if @favorites.any? %>
+  <% @favorites.each do |favorite| %>
+    <% recipe = favorite.recipe %>
+
+    <div class="favorite-card-elegant">
+      <% if recipe.image.attached? %>
+        <%= image_tag url_for(recipe.image), class: "favorite-card-image" %>
+      <% else %>
+        <%= image_tag "fallback.jpg", class: "favorite-card-image" %>
+      <% end %>
+
+      <div class="favorite-card-content">
+        <h3 class="favorite-card-title"><%= recipe.title %></h3>
+        <p class="favorite-card-description">
+          <%= truncate(recipe.description, length: 110) %>
+        </p>
+        <%= link_to "Learn More", recipe_path(recipe), class: "favorite-learn-button" %>
+      </div>
+
+      <%= button_to favorite_path(favorite), method: :delete, data: { confirm: "Remove this recipe from favorites?" }, class: "favorite-remove-icon", title: "Remove from favorites" do %>
+        <i class="fas fa-heart-broken"></i>
+      <% end %>
+    </div>
+  <% end %>
+<% else %>
+  <p class="no-favorites-message">You haven’t favorited any recipes yet 🌿</p>
+<% end %>

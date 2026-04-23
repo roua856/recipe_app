@@ -1,0 +1,39 @@
+<div class="recipe-panel">
+  <h2 class="recipe-title">Edit Recipe</h2>
+
+  <%= form_with model: [@recipe], local: true, html: { class: "recipe-form" } do |f| %>
+    <div class="form-group">
+      <%= f.label :title, "Recipe Name" %>
+      <%= f.text_field :title, id: "recipe_title" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :category, "Category" %>
+      <%= f.select :category, ['Main Dish', 'Dessert'], prompt: 'Choose a category', id: "recipe_category" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description, "Short Description" %>
+      <%= f.text_area :description, id: "recipe_description" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :ingredients, "Ingredients" %>
+      <%= f.text_area :ingredients, id: "recipe_ingredients" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :steps, "Preparation Steps" %>
+      <%= f.text_area :steps, id: "recipe_steps" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :image, "Replace Image (optional)" %>
+      <%= f.file_field :image, id: "recipe_image" %>
+    </div>
+
+    <%= f.submit "Update Recipe", class: "submit-btn" %>
+  <% end %>
+
+  <p id="progress-text" class="progress-bar">Progression: 0%</p>
+</div>

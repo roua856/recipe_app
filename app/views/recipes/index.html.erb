@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MyRecipeBook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+</head>
+<body>
+
+  <!-- 🌿 Welcome Banner with Circular Button Inside -->
+  <section class="welcome-green-box">
+    <div class="welcome-header">
+      <h1 class="welcome-title">
+        Welcome to MyRecipeBook – <br>Discover, Create, and Savor!
+      </h1>
+
+      <a href="/recipes/new" class="floating-btn">
+        <svg viewBox="0 0 200 200" class="text-ring">
+          <defs>
+            <path id="circlePath" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0" />
+          </defs>
+          <text>
+            <textPath href="#circlePath" startOffset="50%" text-anchor="middle">
+              Partagez votre recette !
+            </textPath>
+          </text>
+        </svg>
+        <div class="circle">+</div>
+      </a>
+    </div>
+
+    <div class="welcome-content">
+      <p class="welcome-text">
+        A cozy place to collect your favorite recipes, from grandma’s secret dishes to your latest kitchen experiments. Everything you love to cook, all in one place.
+      </p>
+      <p class="welcome-subtext">
+        <strong>Start building your personal cookbook — simple, tasty, and always within reach.</strong>
+      </p>
+    </div>
+  </section>
+  <!-- 🧭 Filter + Search Bar -->
+  <div class="filter-bar-wrapper">
+    <div class="filter-bar">
+      <%= link_to "All Recipes", recipes_path, class: "filter-btn" %>
+      <%= link_to "Main Dish", recipes_path(category: "Main Dish"), class: "filter-btn" %>
+      <%= link_to "Dessert", recipes_path(category: "Dessert"), class: "filter-btn" %>
+
+
+      <%= form_with url: recipes_path, method: :get, class: "search-form", local: true do %>
+        <%= text_field_tag :query, params[:query], placeholder: "Search recipes...", class: "search-input" %>
+        <%= submit_tag "Search", class: "search-btn" %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- 🍽 Recipe Cards -->
+  <div class="horizontal-recipes">
+    <% @recipes.each do |recipe| %>
+      <div class="horizontal-card">
+        <% if recipe.image.attached? %>
+          <%= image_tag(recipe.image, alt: recipe.title, class: "card-image-horizontal") %>
+        <% else %>
+          <div class="card-image-placeholder-horizontal"></div>
+        <% end %>
+
+        <div class="card-content-horizontal">
+          <h3 class="card-title"><%= recipe.title %></h3>
+          <p class="card-description"><%= truncate(recipe.description, length: 100) %></p>
+          <%= link_to "Learn More", recipe_path(recipe), class: "learn-more-btn" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+</body>
+</html>

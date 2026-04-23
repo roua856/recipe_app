@@ -1,0 +1,22 @@
+<div class="login-overlay">
+  <div class="login-box">
+    <h2 class="login-title">Welcome Back</h2>
+
+    <%= form_with scope: :user, url: session_path(:user), class: "login-form", local: true do |f| %>
+      <%= f.email_field :email, placeholder: "Email", class: "login-input" %>
+      <%= f.password_field :password, placeholder: "Password", class: "login-input" %>
+
+      <div class="login-remember">
+        <%= f.check_box :remember_me %>
+        <label>Remember me</label>
+      </div>
+
+      <%= f.submit "Log in", class: "login-button" %>
+    <% end %>
+
+    <div class="login-links">
+      <%= link_to "Sign up", new_user_registration_path, class: "login-link" %>
+      <%= link_to "Forgot password?", new_user_password_path, class: "login-link" %>
+    </div>
+  </div>
+</div>

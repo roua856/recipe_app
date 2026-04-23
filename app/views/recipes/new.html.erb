@@ -1,0 +1,64 @@
+<div class="recipe-panel">
+  <h2 class="recipe-title">Create a Recipe</h2>
+
+  <% if @recipe.errors.any? %>
+    <div class="error-messages bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+      <h3 class="font-semibold mb-2">😓 Please fix the following:</h3>
+      <ul class="list-disc pl-5">
+        <% @recipe.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @recipe, local: true, html: { class: "recipe-form" } do |f| %>
+    <div class="form-group">
+      <%= f.label :title, "Recipe Name" %>
+      <%= f.text_field :title, id: "recipe_title" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :category_id, "Category" %>
+      <%= f.collection_select :category_id, Category.all, :id, :name,
+          { prompt: 'Choose a category' },
+          { id: "recipe_category", class: "form-select" } %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :description, "Short Description" %>
+      <%= f.text_area :description, id: "recipe_description" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :ingredients, "Ingredients" %>
+      <%= f.text_area :ingredients, id: "recipe_ingredients" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :steps, "Preparation Steps" %>
+      <%= f.text_area :steps, id: "recipe_steps" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :image, "Image" %>
+      <%= f.file_field :image, id: "recipe_image", onchange: "handleImageChange(this)" %>
+      <span id="image-status" class="text-sm text-green-600 mt-1"></span>
+    </div>
+
+    <%= f.submit "Submit", class: "submit-btn" %>
+  <% end %>
+
+  <script>
+    function handleImageChange(input) {
+      const span = document.getElementById("image-status");
+      if (input.files.length > 0) {
+        span.textContent = "✓ Image selected: " + input.files[0].name;
+      } else {
+        span.textContent = "";
+      }
+    }
+  </script>
+
+  <p id="progress-text" class="progress-bar">Progression: 0%</p>
+</div>

@@ -1,0 +1,17 @@
+<h2 class="comments-header-title">Edit Your Comment</h2>
+
+<div class="comment-form-card">
+  <%= form_with(model: [@recipe, @comment], local: true) do |form| %>
+    <div class="star-rating">
+      <% 5.times do |i| %>
+        <label>
+          <%= form.radio_button :rating, i + 1, id: "edit-star-#{i + 1}", class: "star-radio", checked: @comment.rating == (i + 1) %>
+          <i class="<%= @comment.rating >= (i + 1) ? 'fas' : 'far' %> fa-star" id="star-icon-edit-#{i + 1}"></i>
+        </label>
+      <% end %>
+    </div>
+
+    <%= form.text_area :content, placeholder: "Update your comment...", class: "text-field", value: @comment.content %>
+    <%= form.submit "Update Comment", class: "submit-comment-btn" %>
+  <% end %>
+</div>

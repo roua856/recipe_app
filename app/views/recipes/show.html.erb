@@ -1,0 +1,103 @@
+<div class="recipe-post-layout">
+  <!-- 🍲 Left side: recipe details + comment form + comments -->
+  <div class="recipe-main-content">
+    <div class="recipe-text">
+      <h1 class="recipe-title"><%= @recipe.title %></h1>
+      <p class="recipe-description"><%= @recipe.description %></p>
+
+      <div class="recipe-details">
+        <h3>Ingredients</h3>
+        <p><%= simple_format(@recipe.ingredients) %></p>
+
+        <h3>Steps</h3>
+        <p><%= simple_format(@recipe.steps) %></p>
+      </div>
+    </div>
+
+    <!-- 📝 Comment Form -->
+    <h2 class="comments-header-title">Comments</h2>
+    <div class="comment-form-card">
+      <%= form_with(model: [@recipe, Comment.new], local: true) do |form| %>
+        <div class="star-rating">
+          <% 5.times do |i| %>
+            <label>
+              <%= form.radio_button :rating, i + 1, id: "star-#{i + 1}", class: "star-radio" %>
+              <i class="far fa-star" id="star-icon-#{i + 1}"></i>
+            </label>
+          <% end %>
+        </div>
+
+        <%= form.text_area :content, placeholder: "Share your thoughts...", class: "text-field" %>
+        <%= form.submit "Post Comment", class: "submit-comment-btn" %>
+      <% end %>
+    </div>
+
+    <!-- 💬 Comments List -->
+    <div class="comments-list">
+      <% @recipe.comments.each do |comment| %>
+        <div class="comment-block">
+          <span class="comment-rating">
+            <% comment.rating.times do %>
+              <i class="fas fa-star"></i>
+            <% end %>
+            <% (5 - comment.rating).times do %>
+              <i class="far fa-star"></i>
+            <% end %>
+          </span>
+
+          <div class="comment-header">
+            <strong><%= comment.user.try(:name) || comment.user.email %></strong>
+          </div>
+
+          <p class="comment-content"><%= comment.content %></p>
+
+          <% if comment.user == current_user %>
+            <div class="comment-actions">
+              <%= link_to edit_recipe_comment_path(@recipe, comment), class: "comment-icon" do %>
+                <i class="fas fa-edit"></i>
+              <% end %>
+              <%= link_to recipe_comment_path(@recipe, comment), method: :delete, data: { confirm: "Delete this comment?" }, class: "comment-icon" do %>
+                <i class="fas fa-trash-alt"></i>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- 📸 Right side: image + sidebar -->
+  <% if @recipe.image.attached? %>
+    <div class="recipe-image-block">
+      <%= image_tag @recipe.image, class: "recipe-image" %>
+
+      <h2 class="sidebar-title">Actions</h2>
+      <div class="recipe-actions">
+        <%= button_to recipe_favorites_path(@recipe), method: :post, class: "icon-button", title: "Favorite" do %>
+          <i class="fas fa-heart"></i>
+        <% end %>
+        <span>Add to favorites</span>
+
+        <%= link_to edit_recipe_path(@recipe), class: "icon-button", title: "Edit" do %>
+          <i class="fas fa-edit"></i>
+        <% end %>
+        <span>Edit this recipe</span>
+
+        <%= link_to recipe_path(@recipe), method: :delete, data: { confirm: "Delete this recipe?" }, class: "icon-button", title: "Delete" do %>
+          <i class="fas fa-trash"></i>
+        <% end %>
+        <span>Delete this recipe</span>
+      </div>
+
+      <h2 class="sidebar-title">Categories</h2>
+      <input type="text" placeholder="Search recipe..." class="search-input" />
+
+      <div class="sidebar-links">
+        <%= link_to "All Recipes", recipes_path, class: "sidebar-link" %>
+        <%= link_to "Main Dish", recipes_path(category: "Main Dish"), class: "filter-btn" %>
+        <%= link_to "Dessert", recipes_path(category: "Dessert"), class: "filter-btn" %>
+
+      </div>
+    </div>
+  <% end %>
+</div>

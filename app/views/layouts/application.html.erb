@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Recipe App 🍰" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Head Yield -->
+    <%= yield :head %>
+
+    <!-- Styles & JS -->
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Embedded Styles -->
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #FFFDF9;
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+
+      nav {
+        background-color: #00BFA6; /* New calming greenish-blue */
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo::before {
+        content: "📖 ";
+      }
+
+      .nav-links a {
+        background: white;
+        color: #00BFA6;
+        padding: 0.5rem 1rem;
+        margin-left: 1rem;
+        border-radius: 25px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        background: #E0FAF6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        display: flex;
+        gap: 2rem;
+      }
+
+      .main-content {
+        flex: 3;
+      }
+
+      .sidebar {
+        flex: 1;
+        background: #fff;
+        border-radius: 8px;
+        padding: 1rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        height: fit-content;
+      }
+
+      .flash {
+        max-width: 800px;
+        margin: 1rem auto;
+        padding: 1rem;
+        border-radius: 5px;
+        color: white;
+      }
+
+      .flash.notice { background-color: #38a169; }
+      .flash.alert { background-color: #e53e3e; }
+
+      .icon-btn {
+        color: #00BFA6;
+        margin-right: 0.5rem;
+        font-size: 1.2rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .icon-btn:hover {
+        color: #00997A;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar partial -->
+    <%= render 'layouts/navbar' %>
+
+    <!-- Flash messages -->
+    <% flash.each do |key, value| %>
+      <div class="flash <%= key %>"><%= value %></div>
+    <% end %>
+
+    <!-- Main content -->
+    <div class="container">
+      <div class="main-content">
+        <%= yield %>
+      </div>
+      <%= render 'layouts/sidebar' %>
+    </div>
+    <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector(".recipe-form");
+    const progressText = document.querySelector(".progress-bar");
+
+    const fields = form.querySelectorAll("input[type='text'], textarea, select, input[type='file']");
+    const total = fields.length;
+
+    function updateProgress() {
+      let filled = 0;
+      fields.forEach(field => {
+        if (field.type === "file") {
+          if (field.files.length > 0) filled++;
+        } else {
+          if (field.value.trim() !== "") filled++;
+        }
+      });
+      const percent = Math.round((filled / total) * 100);
+      progressText.textContent = `Progression : ${percent}%`;
+    }
+
+    fields.forEach(field => {
+      field.addEventListener("input", updateProgress);
+      field.addEventListener("change", updateProgress);
+    });
+  });
+</script>
+
+  </body>
+</html>

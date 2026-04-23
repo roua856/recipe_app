@@ -1,0 +1,35 @@
+<%= form_with(model: recipe, local: true) do |form| %>
+  <div class="field">
+    <%= form.label :title %><br>
+    <%= form.text_field :title, class: "border rounded px-2 py-1 w-full" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :description %><br>
+    <%= form.text_area :description, class: "border rounded px-2 py-1 w-full" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :ingredients %><br>
+    <%= form.text_area :ingredients, class: "border rounded px-2 py-1 w-full" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :steps %><br>
+    <%= form.text_area :steps, class: "border rounded px-2 py-1 w-full" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :category_id, "Category" %><br>
+    <%= form.collection_select :category_id, Category.all, :id, :name, { include_blank: "Select category" }, class: "border rounded px-2 py-1 w-full" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :image %><br>
+    <%= form.file_field :image, class: "border rounded px-2 py-1" %>
+  </div>
+
+  <div class="actions mt-4">
+    <%= form.submit "Save Recipe", class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+  </div>
+<% end %>

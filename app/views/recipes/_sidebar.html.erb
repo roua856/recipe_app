@@ -1,0 +1,15 @@
+<div class="bg-gray-100 p-4 rounded shadow">
+  <% if user_signed_in? %>
+    <p class="font-semibold mb-2">👤 <%= current_user.email %></p>
+  <% end %>
+  <%= form_with url: recipes_path, method: :get, local: true do %>
+    <input type="text" name="search" placeholder="Search..." class="border p-2 rounded mb-2 w-full">
+    <select name="category" class="border p-2 rounded mb-2 w-full">
+      <option value="">All Categories</option>
+      <% Recipe.pluck(:category).uniq.each do |cat| %>
+        <option value="<%= cat %>"><%= cat %></option>
+      <% end %>
+    </select>
+    <%= submit_tag "Filter", class: "bg-blue-600 text-white px-3 py-1 rounded" %>
+  <% end %>
+</div>
