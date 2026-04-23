@@ -27,7 +27,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   # ✅ Add RSpec
-  gem "rspec-rails", "~> 5.0"
+  gem "rspec-rails", "~> 8.0"
 end
 
 group :development do
